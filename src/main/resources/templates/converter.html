@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+
+</html>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<style>
+    body {
+        font-family: Arial;
+    }
+
+    /* Style the tab */
+    .tab {
+        overflow: hidden;
+        border: 2px solid #ccc;
+        background-color: #f1f1f1;
+    }
+
+    /* Style the buttons inside the tab */
+    .tab button {
+        background-color: inherit;
+        float: left;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        padding: 14px 16px;
+        transition: 0.3s;
+        font-size: 17px;
+    }
+
+    /* Change background color of buttons on hover */
+    .tab button:hover {
+        background-color: #ddd;
+    }
+
+    /* Create an active/current tablink class */
+    .tab button.active {
+        background-color: #ccc;
+    }
+
+    /* Style the tab content */
+    .tabcontent {
+        display: none;
+        padding: 6px 12px;
+        border: 1px solid #ccc;
+        border-top: none;
+    }
+
+    .topright {
+        float: right;
+        cursor: pointer;
+        font-size: 28px;
+    }
+
+    .topright:hover {
+        color: red;
+    }
+</style>
+</head>
+
+<body>
+    <h1>A Simple unit conveter</h1>
+
+    <h2>This web page is designed to convert units of length, weight and Temperature</h2>
+
+    <p>Click the required units of measurement you want tot convert values to and from:</p>
+
+    <div class="tabs">
+        <button class="tablinks" onclick="openUnit(event, 'length')" id="defaultOpen">Length</button>
+        <button class="tablinks" onclick="openUnit(event, 'weight')">Weight</button>
+        <button class="tablinks" onclick="openUnit(event, 'temperature')">Temperature</button>
+    </div>
+
+    <div id="length" class="tabcontent">
+        <span onclick="this.parentElement.style.display='none'" class="topright">&times</span>
+        <h2>A Simple Unit Converter for length</h2>
+
+        <h2>This converter can convert values to and from the following units:<br>
+            millimeter, centimeter, meter, Kilometer, inch, foot, yard and mile
+        </h2>
+
+        <div class="form-group">
+            <p>Choose the units you want to convert from and to:</p>
+            <form action="/length" method="POST" th:action="@{/length}">
+                <div class="unitSelection">
+                    <table>
+                        <tr>
+                            <td>From:</td>
+                            <td></td>
+                            <td>To:</td>
+                        </tr>
+                        <tr>
+                            <td><select name="from" id="convertFrom">
+                                    <option value="millimeter">millimeter</option>
+                                    <option value="centimeter">centimeter</option>
+                                    <option value="meter">meter</option>
+                                    <option value="kilometer">kilometer</option>
+                                    <option value="inch">inch</option>
+                                    <option value="foot">foot</option>
+                                    <option value="yard">yard</option>
+                                    <option value="mile">mile</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td><select name="to" id="convertTo">
+                                    <option value="millimeter">millimeter</option>
+                                    <option value="centimeter">centimeter</option>
+                                    <option value="meter">meter</option>
+                                    <option value="kilometer">kilometer</option>
+                                    <option value="inch">inch</option>
+                                    <option value="foot">foot</option>
+                                    <option value="yard">yard</option>
+                                    <option value="mile">mile</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                </div><br>
+                <div class="input">
+                    <label for="Value">Value: </label>
+                    <input type="number" name="Value" id="Value" required>
+                </div><br>
+                <div class="submitbtn">
+                    <button type="submit">Convert</button>
+                </div>
+            </form>
+        </div>
+        <div class="result" id="lenres">
+            <h3>The result is:<span th:text="${result}"></span> <span th:text="${toUnit}"></span></h3>
+        </div>
+    </div>
+
+    <div id="weight" class="tabcontent">
+        <span onclick="this.parentElement.style.display='none'" class="topright">&times</span>
+        <h2>A Simple Unit Converter for weight</h2>
+
+        <h2>This converter can convert values to and from the following units:<br>
+            milligram, gram, kilogram, ounce, pound and ton
+        </h2>
+
+        <div class="form-group">
+            <p>Choose the units you want to convert from and to:</p>
+            <form action="/weight" method="POST" th:action="@{/weight}">
+                <div class="unitSelection">
+                    <table>
+                        <tr>
+                            <td>From:</td>
+                            <td></td>
+                            <td>To:</td>
+                        </tr>
+                        <tr>
+                            <td><select name="from" id="convertFrom">
+                                    <option value="milligram">milligram</option>
+                                    <option value="gram">gram</option>
+                                    <option value="kilogram">kilogram</option>
+                                    <option value="ounce">ounce</option>
+                                    <option value="pound">pound</option>
+                                    <option value="ton">ton</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td><select name="to" id="convertTo">
+                                    <option value="milligram">milligram</option>
+                                    <option value="gram">gram</option>
+                                    <option value="kilogram">kilogram</option>
+                                    <option value="ounce">ounce</option>
+                                    <option value="pound">pound</option>
+                                    <option value="ton">ton</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                </div><br>
+                <div class="input">
+                    <label for="Value">Value: </label>
+                    <input type="number" name="Value" id="Value" required>
+                </div><br>
+                <div class="submitbtn">
+                    <button type="submit">Convert</button>
+                </div>
+            </form>
+        </div>
+        <div class="result" id="weightres">
+            <h3>The result is:<span th:text="${result}"></span> <span th:text="${toUnit}"></span></h3>
+        </div>
+    </div>
+
+    <div id="temperature" class="tabcontent">
+        <span onclick="this.parentElement.style.display='none'" class="topright">&times</span>
+        <h2>A Simple Unit Converter for temperature</h2>
+
+        <h2>This converter can convert values to and from the following units:<br>
+            Celsius, Fahrenheit and Kelvin
+        </h2>
+
+        <div class="form-group">
+            <p>Choose the units you want to convert from and to:</p>
+            <form action="/temperature" method="POST" th:action="@{/temperature}">
+                <div class="unitSelection">
+                    <table>
+                        <tr>
+                            <td>From:</td>
+                            <td></td>
+                            <td>To:</td>
+                        </tr>
+                        <tr>
+                            <td><select name="from" id="convertFrom">
+                                    <option value="celsius">Celsius</option>
+                                    <option value="fahrenheit">Fahrenheit</option>
+                                    <option value="kelvin">Kelvin</option>
+                                </select>
+                            </td>
+                            <td></td>
+                            <td><select name="to" id="convertTo">
+                                    <option value="celsius">Celsius</option>
+                                    <option value="fahrenheit">Fahrenheit</option>
+                                    <option value="kelvin">Kelvin</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </table>
+                </div><br>
+                <div class="input">
+                    <label for="Value">Value: </label>
+                    <input type="number" name="Value" id="Value" required>
+                </div><br>
+                <div class="submitbtn">
+                    <button type="submit">Convert</button>
+                </div>
+            </form>
+        </div>
+        <div class="result" id="tempres">
+            <h3>The result is:<span th:text="${result}"></span> <span th:text="${toUnit}"></span></h3>
+        </div>
+    </div>
+
+    <script>
+        function openUnit(evt, UnitName) {
+            var i, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tabcontent");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].style.display = "none";
+            }
+
+            tablinks = document.getElementsByClassName("tablinks");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].className = tablinks[i].className.replace(" active", "");
+            }
+
+            document.getElementById(UnitName).style.display = "block";
+            evt.currentTarget.className += " active";
+        }
+
+        document.getElementById("defaultOpen").click();
+    </script>
+</body>
+
+</html>
