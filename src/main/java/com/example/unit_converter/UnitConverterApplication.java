@@ -12,16 +12,16 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @SpringBootApplication
 @Controller
-@RequestMapping("/")
+@RequestMapping("/converter")
 public class UnitConverterApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(UnitConverterApplication.class, args);
 	}
 
-	@GetMapping("/")
+	@GetMapping("/converter")
 	public String show() {
-		return "converter";
+		return "index";
 	}
 
 	@PostMapping(path = "/length", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
@@ -112,7 +112,7 @@ public class UnitConverterApplication {
 		};
 		model.addAttribute("result", result);
 		model.addAttribute("toUnit", toUnit);
-		return "converter";
+		return "index";
 	}
 
 	@PostMapping(path = "/weight", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
@@ -172,7 +172,7 @@ public class UnitConverterApplication {
 
 		model.addAttribute("result", result);
 		model.addAttribute("toUnit", toUnit);
-		return "converter";
+		return "index";
 	}
 
 	@PostMapping(path = "/temperature", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
@@ -198,6 +198,6 @@ public class UnitConverterApplication {
 		};
 		model.addAttribute("result", result);
 		model.addAttribute("toUnit", toUnit);
-		return "converter";
+		return "index";
 	}
 }
