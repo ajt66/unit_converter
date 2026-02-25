@@ -12,14 +12,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @SpringBootApplication
 @Controller
-@RequestMapping("/converter")
+@RequestMapping("/")
 public class UnitConverterApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(UnitConverterApplication.class, args);
 	}
 
-	@GetMapping("/converter")
+	@GetMapping("/")
 	public String show() {
 		return "index";
 	}
