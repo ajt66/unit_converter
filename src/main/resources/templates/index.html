@@ -57,16 +57,16 @@
 </head>
 
 <body>
-    <h1>A Simple unit conveter</h1>
+    <h1>A Simple unit converter</h1>
 
     <h2>This web page is designed to convert units of length, weight and Temperature</h2>
 
     <p>Click the required units of measurement you want tot convert values to and from:</p>
 
-    <div class="tabs">
-        <button class="tablinks" onclick="openUnit(event, 'length')" id="defaultOpen">Length</button>
-        <button class="tablinks" onclick="openUnit(event, 'weight')">Weight</button>
-        <button class="tablinks" onclick="openUnit(event, 'temperature')">Temperature</button>
+    <div class="tab">
+        <button class="tablinks" onclick="openUnit(event, 'length')" id="lengthlink">Length</button>
+        <button class="tablinks" onclick="openUnit(event, 'weight')" id="weightlink">Weight</button>
+        <button class="tablinks" onclick="openUnit(event, 'temperature')" id="temperaturelink">Temperature</button>
     </div>
 
     <div id="length" class="tabcontent">
@@ -233,6 +233,16 @@
     </div>
 
     <script>
+
+        window.onload = function () {
+            const activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                document.getElementById(activeTab).click();
+            } else {
+                document.getElementById("lengthlink").click();
+            }
+        };
+
         function openUnit(evt, UnitName) {
             var i, tabcontent, tablinks;
 
@@ -248,9 +258,10 @@
 
             document.getElementById(UnitName).style.display = "block";
             evt.currentTarget.className += " active";
+            localStorage.setItem('activeTab', evt.currentTarget.id);
         }
 
-        document.getElementById("defaultOpen").click();
+        //document.getElementById("defaultOpen").click();
     </script>
 </body>
 
